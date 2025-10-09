@@ -227,24 +227,23 @@ and maximize your score.
 
      Default Parameters:
      ```python
-     dt   = 0.001      # time step
-     Nt   = 10000      # number of time steps
-     skip = 10         # output frequency
-     L    = 2 * np.pi  # domain size
-     N    = 128        # grid resolution
-     nu   = 0.001      # kinematic viscosity
-     mu   = 0.0        # Ekman damping
-     beta = 0.0        # Coriolis parameter
+     dt   = 0.01,      # time step
+     Nt   = 100,       # number of time steps
+     skip = 10,        # number of steps to skip output
+     L    = 2 * np.pi, # domain size
+     N    = 128,       # number of spacial grid points
+     nu   = 0.001,     # viscosity
+     mu   = 0.0,       # Ekman damping
+     beta = 0.0,       # Coriolis parameter
      ```
 
   2. Steps to Implement:
-     1. Create a Stepper object:
-        `step = Stepper(L, N, nu, mu, beta)`
-     2. Initialize the vorticity field:
-        `W = init(step, 0.5)`
+     1. Create a Stepper object.
+     2. Initialize the vorticity field.
      3. Loop through the time steps:
         * Save a visualization every skip steps using `plot()`.
-        * Advance the simulation by calling `step(W, dt)` repeatedly.
+        * Advance the simulation by calling `step(Omega, dt)`
+          repeatedly.
      4. Save the final frame after the loop ends.
 
   3. Make the script executable by adding:
