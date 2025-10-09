@@ -46,6 +46,7 @@ and maximize your score.
     * `ikk`: its inverse, with the zero mode (`kx=ky=0`) set to zero
       to avoid division by zero in later part of the algorithm.
 
+  Hints:
   Looking into `.github/autograding/test-p1.py` and finding out how
   the tests are done may help you implement `src/hw4/p1.py`.
 
@@ -78,7 +79,7 @@ and maximize your score.
 
      Inputs:
      * `grids`:
-       the Grids object.
+       an instance of the `Grids` class.
      * `Psi`:
        streamfunction in spectral space.
      * `Omega`:
@@ -88,7 +89,7 @@ and maximize your score.
      * A 2D NumPy array representing the Jacobian determinant in
        spectral space.
 
-  3. `dealiasing(F)`:
+  3. `twothird(F)`:
      Apply the 2/3 rule to remove high-frequency modes from a 2D
      Fourier array `F`.
 
@@ -101,13 +102,8 @@ and maximize your score.
        either dimension have been set to zero:
 
   Hints:
-  * Review `.github/autograding/test-p2.py` to understand how
-    correctness is verified.
-  * The test initializes streamfunction $\psi = -\sin(x) + \sin(y)$
-    and vorticity $\omega = \sin(x) - \sin(y)$.
-    The corresponding velocity and Jacobian are known analytically.
-  * The dealiasing test checks that Fourier modes in the excluded band
-    are zero.
+  Look into `.github/autograding/test-p2.py` to understand how the
+  code is verified.
 
 ### Part 3: Initialization and Visualization (1 point)
 
