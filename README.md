@@ -64,7 +64,7 @@ and maximize your score.
 
      Inputs:
      * `grids`:
-       an instance of your `Grids` class from Assignment 1, which
+       an instance of your `Grids` class from Part 1, which
        provides `kx`, `ky`.
      * `Psi`:
        2D NumPy array in spectral space.
@@ -118,15 +118,15 @@ and maximize your score.
   1. `init(grids, scale)`:
      This function initializes the vorticity field in spectral space
      based on a special initial condition:
-     * Horizontal velocity `ux`: random noise generated from a normal
-       distribution with zero mean and specified standard deviation
-       `scale`.
-     * Vertical velocity `uy`: a **step function** that is +1 when `x
-       >= 0` and -1 otherwise.
+     * Horizontal velocity `ux`:
+       a step function that is +1 when `y > 0` and -1 otherwise.
+     * Vertical velocity `uy`:
+       random noise generated from a normal distribution with zero
+       mean and specified standard deviation `scale`.
 
      Inputs:
      * `grids`:
-       an instance of the `Grids` class from Assignment 1.
+       an instance of the `Grids` class from Part 1.
      * `scale`:
        standard deviation for generating the random velocity field.
 
@@ -135,7 +135,7 @@ and maximize your score.
        the initial vorticity in spectral space, with high-frequency
        modes suppressed using the 2/3 de-aliasing rule.
 
-  2. `plot(grids, Omega, L, skip=4)`:
+  2. `plot(grids, Omega, skip=4)`:
      This function visualizes the streamfunction and velocity field
      using matplotlib.
 
@@ -144,20 +144,17 @@ and maximize your score.
        the Grids object.
      * `Omega`:
        the vorticity in spectral space.
-     * `L`:
-       the size of the domain.
      * `skip`:
        how many grid points to skip when plotting velocity vectors
        (default is 4).
 
-   Behavior:
-   * Solve for the streamfunction using the inverse Laplacian: `Psi =
-     grids.ikk * Omega`.
-   * Convert `Psi` to real space using inverse FFT.
-   * Plot the streamfunction using `plt.imshow()`.
-   * Compute velocity field using `vel()` and overlay arrows using
-     `plt.quiver()`.
-
+     Behavior:
+     * Solve for the streamfunction using the inverse Laplacian: `Psi
+       = grids.ikk * Omega`.
+     * Convert `Psi` to real space using inverse FFT.
+     * Plot the streamfunction using `plt.imshow()`.
+     * Compute velocity field using `vel()` and overlay arrows using
+       `plt.quiver()`.
 
 ### Part 4: Time-Stepping the Vorticity Field (1 point)
 
@@ -170,7 +167,7 @@ and maximize your score.
   1. `Stepper` Class:
 
      Create a class `Stepper` that inherits from the `Grids` class you
-     built in Assignment 1.
+     built in Part 1.
 
      This means `Stepper` **extends** the grid structure with
      additional physical parameters and a time-stepping method.
