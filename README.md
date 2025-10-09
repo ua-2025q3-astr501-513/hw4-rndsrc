@@ -5,8 +5,11 @@
 Welcome to the repository for **Homework Set #4** in ASTR 513.
 This homework set is worth **5 points** and is designed to test your
 understanding of topics that we covered in the first three classes.
-The submission cutoff time is at **Wednesday, Oct 22nd, 11:59pm**
+The submission cutoff time is at **Wednesday, Oct 24th, 11:59pm**
 Arizona time.
+Use this GitHub Classroom Link:
+https://classroom.github.com/a/gU-_NJJ0
+to accept it.
 
 
 ## Structure and Grading
