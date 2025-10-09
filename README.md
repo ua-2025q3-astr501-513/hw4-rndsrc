@@ -169,8 +169,8 @@ and maximize your score.
      Create a class `Stepper` that inherits from the `Grids` class you
      built in Part 1.
 
-     This means `Stepper` **extends** the grid structure with
-     additional physical parameters and a time-stepping method.
+     This means `Stepper` extends the grid structure with additional
+     physical parameters and a time-stepping method.
 
      Why subclass `Grids`?
      The `Grids` class already provides all the spatial and spectral
