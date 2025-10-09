@@ -32,18 +32,17 @@ and maximize your score.
 
 * Objective:
   Implement a class `Grids(L, N)` in `src/hw4/p1.py` that sets up the
-  real-space grid and spectral wavenumbers for a square, periodic
+  physical space grid and spectral wavenumbers for a square, periodic
   domain of size $L\times L$ with $N\times N$ points.
 * Details:
-  Your class should:
-  * Generate real-space coordinates $x$, $y$ using `np.meshgrid()`,
-    with values evenly spaced from $-L/2$ to $L/2$ (excluding the
-    endpoint $L/2$).
-  * Generate 2D spectral wavenumber arrays $kx$, $ky$ using
+  * Generate 2D physical-space coordinate arrays `x` and `y` spanning
+    $[-L/2, L/2)$ using `np.linspace()` and `np.meshgrid()`.
+  * Generate 2D spectral wavenumber arrays `kx`, `ky` using
     `np.fft.fftfreq()` and `np.meshgrid()` and convert to angular
     frequency (multiply by $2\pi$).
-  * Provide derived spectral arrays as cached properties:
-    * `kk` : the squared wavenumber magnitude, i.e., `kx**2 + ky**2`.
+  * Provide derived physical coordinate and spectral wavenumber arrays
+    as cached properties:
+    * `kk` : the squared wavenumber magnitude.
     * `ikk`: its inverse, with the zero mode (`kx=ky=0`) set to zero
       to avoid division by zero in later part of the algorithm.
 
